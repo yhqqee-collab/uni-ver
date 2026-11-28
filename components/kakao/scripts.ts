@@ -988,6 +988,8 @@ const YUSHI_DAY2: Record<string, PhaseNode> = {
 }
 
 /** 시온 Day 3: 아침 → 피크닉 약속 → (데이트 전환) → 인스타 댓글 선택 (유우시 반응) → 귀가 인사 */
+const DAY3_INSTA_HINT = '📷 인스타그램 앱에서 시온의 새 게시물을 열고 댓글을 달아 주세요'
+
 const SION_DAY3: Record<string, PhaseNode> = {
   P1_Morning: {
     preWork: true,
@@ -1028,6 +1030,8 @@ const SION_DAY3: Record<string, PhaseNode> = {
   // (components/instagram/insta-comment-choices.ts → SION_DAY3_POST_ID)
   P2_Insta: {
     nextCheckGlobal: SYNC_DAY3_EVENING,
+    // 답장 뒤 인스타 댓글을 달 때까지 진행이 멈추므로, 어디로 가야 하는지 채팅창 아래에 안내합니다
+    transitionText: DAY3_INSTA_HINT,
     message: '나 방금 인스타 올렸어 ㅎㅎ\n아까 용산공원에서 논 거랑\n역에서 찍은 거 ㅎㅎ\n댓글 달아주면 안 돼?\n이정도는 티 안 날 거야 ㅎㅎ',
     choices: [{ id: 'A', text: '오키ㅣㅣ', susp: 0, next: 'P3_Evening' }],
   },
